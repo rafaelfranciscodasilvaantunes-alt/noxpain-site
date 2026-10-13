@@ -1,0 +1,144 @@
+/* NOXPAIN — folha de estilo das páginas legais (privacidade e termos) */
+
+:root{
+  --tinta:#1A1A19;
+  --grafite:#3B3B39;
+  --carimbo:#BB1320;
+  --papel:#F2F2F1;
+  --termico:#E9E7E2;
+  --linha:#CFCDC8;
+  --suave:#6B6B68;
+  --fundo:#FFFFFF;
+  --texto:var(--tinta);
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"Space Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fundo:#161615;
+    --texto:#EDEBE7;
+    --papel:#201F1E;
+    --termico:#262523;
+    --linha:#3D3B38;
+    --suave:#9C9992;
+    --grafite:#D6D3CD;
+  }
+}
+:root[data-theme="dark"]{
+  --fundo:#161615;--texto:#EDEBE7;--papel:#201F1E;--termico:#262523;
+  --linha:#3D3B38;--suave:#9C9992;--grafite:#D6D3CD;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--fundo);color:var(--texto);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto}
+
+/* ---------- topo ---------- */
+.topo{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:var(--fundo);
+  border-bottom:1px solid var(--linha);
+}
+.topo-in{
+  width:100%;max-width:820px;margin:0 auto;padding:0 20px;
+  height:62px;display:flex;align-items:center;gap:16px;
+}
+.marca{
+  font-weight:700;letter-spacing:.08em;font-size:18px;
+  text-decoration:none;color:var(--texto);
+}
+.marca span{color:var(--carimbo)}
+.voltar{
+  margin-left:auto;font-size:15px;font-weight:500;
+  color:var(--suave);text-decoration:none;
+}
+.voltar:hover{color:var(--carimbo)}
+
+/* ---------- corpo ---------- */
+.folha{width:100%;max-width:820px;margin:0 auto;padding:44px 20px 72px}
+
+.selo{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--carimbo);margin:0 0 10px
+}
+h1{
+  font-size:clamp(28px,5vw,40px);line-height:1.12;
+  letter-spacing:-.02em;margin:0 0 10px;font-weight:700;
+}
+.subtitulo{color:var(--suave);font-size:18px;margin:0 0 6px}
+.versao{
+  font-family:var(--mono);font-size:13px;color:var(--suave);
+  margin:0 0 30px;
+}
+
+.aviso{
+  border-left:4px solid var(--carimbo);
+  background:var(--papel);
+  padding:16px 18px;margin:0 0 34px;border-radius:0 6px 6px 0;
+  font-size:15.5px;
+}
+.aviso strong{display:block;margin-bottom:6px;letter-spacing:.02em}
+
+.abertura{
+  font-size:18px;padding-bottom:28px;
+  border-bottom:1px dashed var(--linha);
+}
+
+h2{
+  font-size:20px;line-height:1.3;font-weight:700;
+  letter-spacing:-.01em;
+  margin:52px 0 16px;padding-top:18px;
+  border-top:2px solid var(--grafite);
+}
+h2 .num{font-family:var(--mono);color:var(--carimbo);margin-right:10px;font-size:17px}
+h3{font-size:17px;font-weight:600;margin:30px 0 10px}
+
+p{margin:0 0 15px}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin:0 0 9px}
+strong{font-weight:600}
+a{color:var(--carimbo)}
+
+.nota{
+  background:var(--termico);padding:14px 16px;border-radius:6px;
+  font-size:15.5px;margin:0 0 20px;
+}
+
+/* ---------- tabelas ---------- */
+.tabela{overflow-x:auto;margin:0 0 24px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15.5px}
+thead th{
+  background:var(--grafite);color:#FFFFFF;
+  text-align:left;padding:11px 13px;font-weight:600;
+  font-size:14px;letter-spacing:.02em;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) thead th{color:#161615}
+}
+:root[data-theme="dark"] thead th{color:#161615}
+tbody td{
+  padding:11px 13px;border-bottom:1px solid var(--linha);
+  vertical-align:top;
+}
+tbody tr:nth-child(even) td{background:var(--papel)}
+
+/* ---------- rodapé ---------- */
+.rodape{
+  border-top:1px solid var(--linha);
+  background:var(--papel);
+  padding:30px 0;
+}
+.rod-in{
+  width:100%;max-width:820px;margin:0 auto;padding:0 20px;
+  font-size:14.5px;color:var(--suave);
+}
+.rod-in a{color:var(--suave);text-decoration:none;margin-right:18px;font-weight:500}
+.rod-in a:hover{color:var(--carimbo)}
+.rod-links{margin-bottom:14px}
