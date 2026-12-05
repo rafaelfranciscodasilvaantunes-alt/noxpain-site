@@ -142,3 +142,11 @@ tbody tr:nth-child(even) td{background:var(--papel)}
 .rod-in a{color:var(--suave);text-decoration:none;margin-right:18px;font-weight:500}
 .rod-in a:hover{color:var(--carimbo)}
 .rod-links{margin-bottom:14px}
+
+/* ---------- campos a preencher antes da publicação ---------- */
+.pendente{
+  background:#FFE58A;color:#3A2E00;
+  padding:0 4px;border-radius:2px;
+  font-family:var(--mono);font-size:.88em;font-weight:700;
+  outline:1px dashed #B8860B;
+}
