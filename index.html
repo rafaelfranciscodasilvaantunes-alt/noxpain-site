@@ -224,11 +224,62 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
 .rodape a:hover{color:var(--texto)}
 .rodape p{color:var(--suave);margin:0 0 8px}
 .legal{margin-top:34px;padding-top:20px;border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
-.provisorio{
-  background:#FFF6D6;color:#5A4600;border:1px solid #E3CE7A;
-  padding:10px 14px;font-size:13.5px;margin:0 0 28px;
+.pendente{
+  background:#FFE58A;color:#3A2E00;padding:0 4px;border-radius:2px;
+  font-family:var(--mono);font-size:.88em;font-weight:700;outline:1px dashed #B8860B;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .provisorio{background:#2E2712;color:#E8D9A3;border-color:#5C4E22}}
+
+/* ---------- capturas (ilustrações das telas, dados fictícios) ---------- */
+.cap{
+  aspect-ratio:4/3;border-bottom:1px solid var(--linha);
+  background:var(--termico);padding:14px;display:flex;align-items:center;justify-content:center;
+}
+.cap-tel{
+  width:100%;max-width:230px;height:100%;background:var(--fundo);
+  border:1px solid var(--linha);border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;font-size:11.5px;line-height:1.35;
+  box-shadow:0 6px 16px rgba(0,0,0,.08);
+}
+.cap-barra{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 10px;border-bottom:1px solid var(--linha);font-weight:600;font-size:11px;
+}
+.cap-barra .marca{font-size:10.5px}
+.cap-corpo{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-height:0}
+/* 1. câmera lendo QR Code */
+.cap-camera{flex:1;background:#232321;position:relative;display:flex;align-items:center;justify-content:center}
+.cap-mira{width:58px;height:58px;position:relative}
+.cap-mira::before{
+  content:"";position:absolute;inset:8px;opacity:.85;
+  background:
+    linear-gradient(90deg,#EDEBE7 2px,transparent 2px) 0 0/7px 7px,
+    linear-gradient(#EDEBE7 2px,transparent 2px) 0 0/7px 7px;
+}
+.cap-mira i{position:absolute;width:14px;height:14px;border:2px solid var(--carimbo)}
+.cap-mira i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.cap-mira i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.cap-mira i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.cap-mira i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.cap-aviso{
+  position:absolute;left:8px;right:8px;bottom:8px;background:var(--fundo);color:var(--texto);
+  border-left:3px solid var(--carimbo);padding:6px 8px;font-size:10.5px;
+}
+.cap-aviso b{display:block;font-size:11px}
+/* 2. conferência */
+.cap-campo{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--linha);padding:3px 0}
+.cap-campo span:first-child{color:var(--suave)}
+.cap-campo b{font-weight:600;text-align:right}
+.cap-vazio{border:1px dashed var(--carimbo);color:var(--carimbo);padding:0 5px;font-size:10px;font-weight:600}
+.cap-btn{margin-top:auto;background:var(--carimbo);color:#fff;text-align:center;padding:6px;font-weight:600;border-radius:2px}
+/* 3. relatório */
+.cap-cat{display:grid;grid-template-columns:74px 1fr 40px;gap:6px;align-items:center}
+.cap-cat em{font-style:normal;font-family:var(--mono);font-size:10px;text-align:right}
+.cap-trilho{height:7px;background:var(--papel);border:1px solid var(--linha)}
+.cap-trilho i{display:block;height:100%;background:var(--grafite)}
+.cap-cat:first-of-type .cap-trilho i{background:var(--carimbo)}
+.cap-exp{display:flex;gap:6px;margin-top:auto}
+.cap-exp span{flex:1;text-align:center;border:1px solid var(--linha);padding:4px;font-weight:600}
+.cap-legenda{font-size:12px;color:var(--suave);margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -254,10 +305,10 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
       <h1>Fotografe o cupom. O NOXPAIN faz o resto.</h1>
       <p class="sub">Controle de despesas para casa, empresa, condomínio e grupo. Lê a nota fiscal item por item, separa por categoria e mostra onde cada produto sai mais barato.</p>
       <div class="acoes">
-        <a class="btn" href="#planos">Ver planos</a>
-        <a class="btn btn-linha" href="#como">Ver como funciona</a>
+        <a class="btn" href="https://app.noxpain.com.br">Teste grátis 14 dias</a>
+        <a class="btn btn-linha" href="https://wa.me/[WHATSAPP]?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20NOXPAIN." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
-      <p class="nota-acao">Funciona no navegador do celular. Não precisa baixar nada.</p>
+      <p class="nota-acao">14 dias para usar com a sua rotina, sem cobrança. Funciona no navegador do celular, não precisa baixar nada. <a href="#planos">Ver planos</a></p>
     </div>
 
     <div class="cupom-area">
@@ -362,15 +413,19 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
 <section id="planos">
   <div class="wrap">
     <h2>Planos</h2>
-    <p class="intro">Leitura por QR Code e código de barras é ilimitada em todos os planos, inclusive no gratuito. A cota mensal vale só para foto e PDF, que é o que consome processamento.</p>
+    <p class="intro">Comece com 14 dias de teste grátis e só assine se fizer sentido. Leitura por QR Code e código de barras é ilimitada em todos os planos, inclusive no gratuito. A cota mensal vale só para foto e PDF, que é o que consome processamento.</p>
 
-    <p class="provisorio"><strong>Antes de publicar:</strong> confirme os preços abaixo e apague este aviso. Editar em <code>index.html</code>, na seção <code>#planos</code>.</p>
+    <!--
+      PREÇOS PROVISÓRIOS (EXC-351): os valores abaixo são os atuais e continuam
+      provisórios até a tabela final da EXC-266 (decisão do CEO). Cada preço está
+      marcado com data-preco="provisorio" para facilitar a troca.
+    -->
 
     <div class="planos">
       <div class="plano">
         <h3>Gratuito</h3>
         <p class="para">Para conhecer</p>
-        <div class="preco">R$ 0<small> /mês</small></div>
+        <div class="preco" data-preco="provisorio">R$ 0<small> /mês</small></div>
         <ul>
           <li>1 pessoa, 1 carteira</li>
           <li>QR Code ilimitado</li>
@@ -384,7 +439,7 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
       <div class="plano marcado">
         <h3>Casa</h3>
         <p class="para">Para a família</p>
-        <div class="preco">R$ 14,90<small> /mês</small></div>
+        <div class="preco" data-preco="provisorio">R$ 14,90<small> /mês</small></div>
         <ul>
           <li>3 pessoas, 2 carteiras</li>
           <li>QR Code ilimitado</li>
@@ -392,13 +447,13 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
           <li>Comparativo de preços</li>
           <li>Cópia de segurança automática</li>
         </ul>
-        <a class="btn" href="https://app.noxpain.com.br">Assinar</a>
+        <a class="btn" href="https://app.noxpain.com.br">Teste grátis 14 dias</a>
       </div>
 
       <div class="plano">
         <h3>Condomínio</h3>
         <p class="para">Para o síndico</p>
-        <div class="preco">R$ 79,90<small> /mês</small></div>
+        <div class="preco" data-preco="provisorio">R$ 79,90<small> /mês</small></div>
         <ul>
           <li>5 pessoas, 3 contas</li>
           <li>200 fotos ou PDFs por mês</li>
@@ -406,13 +461,13 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
           <li>Orçamento previsto x realizado</li>
           <li>Acesso para o conselho fiscal</li>
         </ul>
-        <a class="btn btn-linha" href="https://app.noxpain.com.br">Assinar</a>
+        <a class="btn btn-linha" href="https://app.noxpain.com.br">Teste grátis 14 dias</a>
       </div>
 
       <div class="plano">
         <h3>Empresa</h3>
         <p class="para">Para a equipe</p>
-        <div class="preco">R$ 89,90<small> /mês</small></div>
+        <div class="preco" data-preco="provisorio">R$ 89,90<small> /mês</small></div>
         <ul>
           <li>10 pessoas, 3 carteiras</li>
           <li>250 fotos ou PDFs por mês</li>
@@ -420,10 +475,10 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
           <li>Acesso de leitura para o contador</li>
           <li>Comparativo de preços</li>
         </ul>
-        <a class="btn btn-linha" href="https://app.noxpain.com.br">Assinar</a>
+        <a class="btn btn-linha" href="https://app.noxpain.com.br">Teste grátis 14 dias</a>
       </div>
     </div>
-    <p class="nota-acao" style="margin-top:22px">Plano anual sai por dez meses. Grupo e frota têm condições próprias — fale com a gente.</p>
+    <p class="nota-acao" style="margin-top:22px">Plano anual sai por dez meses. Grupo e frota têm condições próprias — <a href="https://wa.me/[WHATSAPP]?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20NOXPAIN." target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -431,22 +486,55 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
 
 <section id="ajuda">
   <div class="wrap">
-    <h2>Veja funcionando</h2>
-    <p class="intro">Menos de um minuto cada. É o suficiente para entender se serve para você.</p>
+    <h2>Veja como fica na tela</h2>
+    <p class="intro">Os três momentos que você vai repetir todo dia. É o suficiente para entender se serve para você.</p>
+    <!-- Ilustrações em HTML com dados fictícios. Trocar por capturas reais do app quando houver ambiente de teste (EXC-348, P0.10). -->
     <div class="videos">
       <div class="video">
-        <div class="tela">[ trocar por vídeo:<br>escanear QR Code ]</div>
+        <div class="cap">
+          <div class="cap-tel" role="img" aria-label="Tela de leitura do QR Code: a câmera enquadra o código e o aplicativo avisa que a NFC-e do Mercado São Jorge foi lida, com 4 itens e total de 89 reais e 27 centavos">
+            <div class="cap-barra" aria-hidden="true"><span class="marca">NOX<span>PAIN</span></span><span>Ler QR Code</span></div>
+            <div class="cap-camera" aria-hidden="true">
+              <div class="cap-mira"><i></i><i></i><i></i><i></i></div>
+              <div class="cap-aviso"><b>NFC-e lida · 4 itens</b>Mercado São Jorge · R$ 89,27</div>
+            </div>
+          </div>
+        </div>
         <div class="txt"><h3>Escanear o QR Code</h3><p>O caminho mais rápido, com todos os itens da nota.</p></div>
       </div>
       <div class="video">
-        <div class="tela">[ trocar por vídeo:<br>fotografar cupom ]</div>
-        <div class="txt"><h3>Fotografar o cupom</h3><p>Para notas sem QR Code, recibos e comprovantes.</p></div>
+        <div class="cap">
+          <div class="cap-tel" role="img" aria-label="Tela de conferência de um cupom fotografado: estabelecimento, data, valor e categoria preenchidos; forma de pagamento em branco, esperando o usuário completar">
+            <div class="cap-barra" aria-hidden="true"><span class="marca">NOX<span>PAIN</span></span><span>Conferir</span></div>
+            <div class="cap-corpo" aria-hidden="true">
+              <div class="cap-campo"><span>Local</span><b>Farmácia Centro</b></div>
+              <div class="cap-campo"><span>Data</span><b>03/12/2026</b></div>
+              <div class="cap-campo"><span>Valor</span><b>R$ 42,80</b></div>
+              <div class="cap-campo"><span>Categoria</span><b>Farmácia</b></div>
+              <div class="cap-campo"><span>Pagamento</span><span class="cap-vazio">complete aqui</span></div>
+              <div class="cap-btn">Salvar despesa</div>
+            </div>
+          </div>
+        </div>
+        <div class="txt"><h3>Fotografar o cupom</h3><p>Para notas sem QR Code, recibos e comprovantes. O que não foi lido fica em branco para você completar.</p></div>
       </div>
       <div class="video">
-        <div class="tela">[ trocar por vídeo:<br>gerar relatório ]</div>
+        <div class="cap">
+          <div class="cap-tel" role="img" aria-label="Tela de relatório de novembro: mercado 1.240 reais, farmácia 356 reais, combustível 238 reais e outros 160 reais, com botões para exportar em Excel ou PDF">
+            <div class="cap-barra" aria-hidden="true"><span class="marca">NOX<span>PAIN</span></span><span>Novembro</span></div>
+            <div class="cap-corpo" aria-hidden="true">
+              <div class="cap-cat"><span>Mercado</span><span class="cap-trilho"><i style="width:100%"></i></span><em>1.240</em></div>
+              <div class="cap-cat"><span>Farmácia</span><span class="cap-trilho"><i style="width:29%"></i></span><em>356</em></div>
+              <div class="cap-cat"><span>Combustível</span><span class="cap-trilho"><i style="width:19%"></i></span><em>238</em></div>
+              <div class="cap-cat"><span>Outros</span><span class="cap-trilho"><i style="width:13%"></i></span><em>160</em></div>
+              <div class="cap-exp"><span>Excel</span><span>PDF</span></div>
+            </div>
+          </div>
+        </div>
         <div class="txt"><h3>Gerar um relatório</h3><p>Filtrar o período e exportar em Excel ou PDF.</p></div>
       </div>
     </div>
+    <p class="cap-legenda">Ilustrações com dados fictícios.</p>
   </div>
 </section>
 
@@ -503,14 +591,15 @@ h2{font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em;
       </div>
       <div>
         <h4>Contato e documentos</h4>
-        <a href="mailto:[E-MAIL DE CONTATO]">[E-MAIL DE CONTATO]</a>
-        <a href="mailto:[E-MAIL DE PRIVACIDADE]">Privacidade e dados</a>
+        <a href="https://wa.me/[WHATSAPP]?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20NOXPAIN." target="_blank" rel="noopener">WhatsApp: <mark class="pendente">[WHATSAPP]</mark></a>
+        <a href="mailto:[E-MAIL DE CONTATO]"><mark class="pendente">[E-MAIL DE CONTATO]</mark></a>
+        <a href="mailto:[E-MAIL DPO]">Privacidade e dados (DPO)</a>
         <a href="privacidade.html">Política de Privacidade</a>
         <a href="termos.html">Termos de Uso</a>
       </div>
     </div>
     <div class="legal">
-      [RAZÃO SOCIAL] · CNPJ [CNPJ] · [ENDEREÇO COMPLETO], Blumenau/SC<br>
+      <mark class="pendente">[RAZÃO SOCIAL]</mark> · CNPJ <mark class="pendente">[CNPJ]</mark> · <mark class="pendente">[ENDEREÇO]</mark>, Blumenau/SC<br>
       © <span id="ano">2026</span> NOXPAIN. Todos os direitos reservados.
     </div>
   </div>
